@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NeuroGrain — Sembrando futuro, cosechando calidad</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&family=Poppins:wght@700&family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Variables de color (tu paleta) ===== */
+    :root{
+      --verde-profundo: #1F3F2E;
+      --dorado-maiz: #F4B400;
+      --blanco: #FFFFFF;
+      --verde-claro: #A3C9A8;
+      --negro-tecnico: #2B2B2B;
+
+      --radius: 12px;
+      --container-width: 1100px;
+    }
+
+    /* ===== Reset básico ===== */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: "Raleway", Arial, sans-serif;
+      color:var(--negro-tecnico);
+      background:var(--blanco);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    a{color:inherit;text-decoration:none}
+
+    /* ===== Layout ===== */
+    header{
+      position:fixed;
+      left:0;right:0;top:0;
+      background: linear-gradient(180deg, rgba(31,63,46,0.95), rgba(31,63,46,0.88));
+      color:var(--blanco);
+      z-index:1000;
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+    .nav-inner{
+      max-width:var(--container-width);
+      margin:0 auto;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 20px;
+      gap:16px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;
+    }
+    .brand img{
+      width:56px;height:56px;object-fit:contain;border-radius:8px;background:var(--blanco);
+      padding:6px;
+    }
+    .brand h1{
+      font-family:"Poppins",sans-serif;
+      font-weight:700;
+      font-size:20px;
+      letter-spacing:1px;
+      margin:0;
+      color:var(--blanco);
+    }
+    nav ul{display:flex;gap:18px;list-style:none;align-items:center}
+    nav a{color:rgba(255,255,255,0.95);font-weight:600;font-size:14px;opacity:0.95}
+    nav a:hover{opacity:1;transform:translateY(-2px)}
+
+    /* Hero */
+    .hero{
+      padding-top:110px; /* espacio por header fijo */
+      min-height:78vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(180deg, var(--verde-profundo) 0%, rgba(31,63,46,0.92) 45%), url('') no-repeat;
+      color:var(--blanco);
+      text-align:left;
+    }
+    .container{
+      max-width:var(--container-width);
+      margin:0 auto;
+      padding:40px 20px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:36px;
+      align-items:center;
+    }
+    .hero h2{
+      font-family:"Poppins",sans-serif;
+      font-size:40px;
+      margin-bottom:12px;
+      color:var(--blanco);
+      line-height:1.05;
+    }
+    .slogan{
+      font-size:18px;
+      color:rgba(255,255,255,0.95);
+      margin-bottom:18px;
+      font-weight:600;
+    }
+    .cta-row{display:flex;gap:12px;align-items:center;margin-top:18px}
+    .btn{
+      background:var(--dorado-maiz);
+      color:var(--negro-tecnico);
+      padding:12px 18px;
+      border-radius:10px;
+      font-weight:700;
+      font-family:"Poppins",sans-serif;
+      box-shadow: 0 6px 18px rgba(244,180,0,0.18);
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .btn:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(31,63,46,0.12)}
+    .btn.secondary{
+      background:transparent;border:1px solid rgba(255,255,255,0.12);color:var(--blanco);
+      font-weight:600;
+    }
+
+    .hero-card{
+      background:rgba(255,255,255,0.04);
+      padding:18px;border-radius:14px;
+      min-height:220px;
+      display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;
+      box-shadow: inset 0 -30px 40px rgba(0,0,0,0.12);
+    }
+    .hero-card img{max-width:220px;height:auto;display:block}
+
+    /* Secciones */
+    section{padding:72px 0}
+    .section-title{
+      max-width:var(--container-width);
+      margin:0 auto 26px auto;
+      padding:0 20px;
+      display:flex;align-items:center;gap:12px;
+    }
+    .section-title h3{
+      font-family:"Poppins",sans-serif;
+      font-size:22px;color:var(--negro-tecnico);
+    }
+    .cards{
+      max-width:var(--container-width);
+      margin:0 auto;
+      padding:0 20px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:20px;
+    }
+    .card{
+      background:var(--blanco);
+      border-radius:12px;
+      padding:18px;
+      box-shadow: 0 10px 30px rgba(16,24,16,0.04);
+      border:1px solid rgba(11,19,11,0.03);
+    }
+    .card h4{font-family:"Poppins",sans-serif;margin-bottom:8px}
+    .card p{color:#425241;font-size:14px}
+
+    /* Tecnología: íconos grandes */
+    .tech-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+    .tech-visual{
+      background:linear-gradient(180deg,var(--verde-claro),rgba(163,201,168,0.88));
+      border-radius:12px;padding:18px;display:flex;align-items:center;justify-content:center;
+      height:260px;
+    }
+    .tech-items{display:flex;flex-direction:column;gap:14px}
+    .tech-item{display:flex;gap:14px;align-items:flex-start}
+    .tech-item svg{width:44px;height:44px;flex-shrink:0;filter: drop-shadow(0 6px 12px rgba(31,63,46,0.08));}
+    .tech-item h5{font-family:"Poppins",sans-serif;margin-bottom:4px;font-size:16px}
+    .tech-item p{font-size:14px;color:#365034}
+
+    /* Contacto */
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:22px}
+    form{
+      background:var(--white, #fff);padding:18px;border-radius:12px;border:1px solid rgba(11,19,11,0.04);
+      display:flex;flex-direction:column;gap:12px;
+    }
+    label{font-size:13px;color:#2f3f33;font-weight:600}
+    input[type="text"],input[type="email"],textarea{
+      padding:10px;border-radius:8px;border:1px solid #e6efe6;font-size:14px;font-family:inherit;
+    }
+    textarea{min-height:120px;resize:vertical;padding-top:10px}
+    .small{font-size:13px;color:#6b7b6b}
+
+    /* Footer */
+    footer{
+      background:#f7faf7;padding:18px 0;border-top:1px solid rgba(11,19,11,0.03);
+    }
+    .foot-inner{max-width:var(--container-width);margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center}
+    .socials a{display:inline-block;margin-left:12px;font-weight:700;color:var(--verde-profundo)}
+
+    /* ===== Responsive ===== */
+    @media (max-width:1000px){
+      .hero-grid{grid-template-columns:1fr; text-align:center}
+      .hero-card{order:2}
+      .hero h2{font-size:32px}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+      .section-title{justify-content:center}
+    }
+    @media (max-width:640px){
+      nav ul{display:none}
+      .brand h1{font-size:16px}
+      .cards{grid-template-columns:1fr}
+      .hero h2{font-size:26px}
+      .hero{padding-top:100px}
+    }
+
+    /* Small animations */
+    .fade-in{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+    .fade-in.show{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-inner">
+      <div class="brand">
+        <!-- Pon tu logo en la misma carpeta con nombre logo.png o cambia src -->
+        <img src="logo.png" alt="NeuroGrain logo" id="brand-logo">
+        <div>
+          <h1>NEURO<span style="color:var(--dorado-maiz)">GRAIN</span></h1>
+          <div style="font-size:11px;color:rgba(255,255,255,0.85);margin-top:2px">Sembrando futuro, cosechando calidad</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#quienes">Quiénes somos</a></li>
+          <li><a href="#por-que">Por qué surge</a></li>
+          <li><a href="#tecnologia">Tecnología</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / INICIO -->
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <h2>NeuroGrain</h2>
+            <div class="slogan">“Sembrando futuro, cosechando calidad” 🌾</div>
+            <p style="color:rgba(255,255,255,0.9);max-width:640px;">
+              Sistema de control de calidad autónomo para granos de maíz basado en visión por computador e inteligencia artificial.
+              Detectamos, clasificamos y generamos trazabilidad para optimizar procesos agrícolas e industriales.
+            </p>
+
+            <div class="cta-row">
+              <a class="btn" href="#contacto">Contactanos</a>
+              <a class="btn secondary" href="#tecnologia">Ver tecnología</a>
+            </div>
+          </div>
+
+          <div class="hero-card" aria-hidden="true">
+            <!-- Si quieres usar una ilustración, reemplaza por <img src="tu-illus.png"> -->
+            <img src="logo.png" alt="Logo NeuroGrain">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIÉNES SOMOS -->
+    <section id="quienes">
+      <div class="section-title">
+        <h3>Quiénes somos</h3>
+      </div>
+      <div class="cards" role="list">
+        <article class="card fade-in">
+          <h4>Equipo</h4>
+          <p>Somos un equipo multidisciplinario (IA, agroindustria y diseño de producto) dedicado a crear soluciones prácticas para el control de calidad de semillas.</p>
+        </article>
+
+        <article class="card fade-in">
+          <h4>Misión</h4>
+          <p>Facilitar decisiones más rápidas y precisas en la cadena de producción agrícola mediante herramientas inteligentes y accesibles.</p>
+        </article>
+
+        <article class="card fade-in">
+          <h4>Visión</h4>
+          <p>Ser referente en soluciones de trazabilidad y control de calidad para semillas y granos, integrando hardware y software escalable.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- POR QUÉ SURGE -->
+    <section id="por-que" style="background:linear-gradient(180deg, rgba(243,248,242,0.9), rgba(255,255,255,1));">
+      <div class="section-title"><h3>Por qué surge NeuroGrain</h3></div>
+      <div class="container">
+        <div style="max-width:var(--container-width);margin:0 auto;padding:0 20px;color:#2e4a39">
+          <p class="fade-in">
+            La necesidad de un control de calidad más preciso y económico en la cadena de valor del maíz —junto con el avance de modelos de visión por computador— nos motivó a desarrollar NeuroGrain.
+            Buscamos reducir pérdidas, mejorar la trazabilidad y acelerar la inspección de lotes con herramientas automáticas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECNOLOGÍA -->
+    <section id="tecnologia">
+      <div class="section-title"><h3>Tecnología</h3></div>
+      <div class="container">
+        <div class="tech-grid">
+          <div class="tech-visual fade-in">
+            <!-- Visual simple: puedes reemplazar por una foto del prototipo -->
+            <svg width="260" height="160" viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="2" y="2" width="256" height="156" rx="12" fill="white" opacity="0.12" />
+              <text x="20" y="40" fill="#16321f" font-family="Poppins" font-size="18" font-weight="700">Visión por computador</text>
+              <text x="20" y="72" fill="#16321f" font-family="Raleway" font-size="12">Detección de semillas, bounding boxes y clasificación</text>
+              <g transform="translate(12,94)">
+                <rect x="0" y="0" width="236" height="36" rx="8" fill="#F4B400" opacity="0.18"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="tech-items">
+            <div class="tech-item fade-in">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="#1F3F2E" stroke-width="1.3" fill="white"/>
+                <path d="M8 12h8M12 8v8" stroke="#F4B400" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <h5>IA y detección</h5>
+                <p>Modelos entrenados para identificar daños, tamaño, y defectos en cada semilla.</p>
+              </div>
+            </div>
+
+            <div class="tech-item fade-in">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="3" width="20" height="12" rx="2" stroke="#1F3F2E" stroke-width="1.2" fill="white"/>
+                <path d="M7 18h10" stroke="#F4B400" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <h5>Hardware simple</h5>
+                <p>Prototipo con iluminación difusa y cámara para captura desde ambos lados.</p>
+              </div>
+            </div>
+
+            <div class="tech-item fade-in">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 7h18M8 11h8M6 15h12" stroke="#1F3F2E" stroke-width="1.4" stroke-linecap="round"/>
+                <circle cx="18" cy="6" r="1" fill="#F4B400"/>
+              </svg>
+              <div>
+                <h5>Trazabilidad</h5>
+                <p>Generamos reportes y QR para seguimiento del lote y decisiones de calidad.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <div class="section-title"><h3>Contacto</h3></div>
+      <div class="container">
+        <div class="contact-grid">
+          <form id="contactForm" class="fade-in" onsubmit="return false;">
+            <label for="name">Nombre</label>
+            <input id="name" type="text" placeholder="Tu nombre" required>
+
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="ejemplo@dominio.com" required>
+
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" placeholder="Contame cómo podemos ayudar" required></textarea>
+
+            <div style="display:flex;gap:12px;align-items:center;justify-content:flex-start;margin-top:6px">
+              <button class="btn" id="sendBtn" type="submit">Enviar mensaje</button>
+              <div id="formStatus" style="font-size:14px;color:#2f5a3d;display:none">Enviado ✅</div>
+            </div>
+
+            <div style="margin-top:8px" class="small">O envianos un email directamente a <strong>info@neurograin.example</strong> (reemplazá por tu mail real).</div>
+          </form>
+
+          <aside style="background:linear-gradient(180deg,rgba(244,180,0,0.08),rgba(163,201,168,0.06));padding:18px;border-radius:12px;">
+            <h4 style="font-family:Poppins, sans-serif;margin-bottom:8px">Visítanos</h4>
+            <p class="small">Laboratorio / Demo en feria de ciencias — Coordina una visita y te mostramos el prototipo en vivo.</p>
+
+            <div style="margin-top:12px">
+              <div style="display:flex;gap:10px;align-items:center">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7l3-7z" fill="#1F3F2E"/></svg>
+                <div><strong>NeuroGrain Lab</strong><br><span class="small">Río Cuarto, Argentina (ejemplo)</span></div>
+              </div>
+            </div>
+
+            <div style="margin-top:18px">
+              <h5 style="font-family:Poppins, sans-serif;margin-bottom:6px">Síguenos</h5>
+              <div class="socials">
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="LinkedIn">LD</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot-inner">
+      <div>
+        <strong>NeuroGrain</strong> — Sembrando futuro, cosechando calidad
+      </div>
+      <div style="font-size:13px;color:#586a59">© <span id="year"></span> NeuroGrain</div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Smooth scroll para los enlaces del menú =====
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const target = document.querySelector(this.getAttribute('href'));
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      });
+    });
+
+    // ===== Simple form "envío" simulado + validación =====
+    const form = document.getElementById('contactForm');
+    const sendBtn = document.getElementById('sendBtn');
+    const status = document.getElementById('formStatus');
+
+    sendBtn.addEventListener('click', async () => {
+      // validación básica
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('mensaje').value.trim();
+
+      if(!name || !email || !msg){
+        alert('Completá todos los campos antes de enviar.');
+        return;
+      }
+
+      // Simulamos envío; en producción: conectar a Formspree / Formsubmit / backend
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Enviando...';
+
+      setTimeout(()=>{
+        sendBtn.textContent = 'Enviar mensaje';
+        sendBtn.disabled = false;
+        status.style.display = 'inline-block';
+        status.textContent = '¡Mensaje enviado! Nos contactamos pronto.';
+        form.reset();
+
+        setTimeout(()=> status.style.display='none', 6000);
+      }, 900);
+    });
+
+    // ===== Animaciones: mostrar elementos con clase fade-in al hacer scroll =====
+    const faders = document.querySelectorAll('.fade-in');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12});
+
+    faders.forEach(f => io.observe(f));
+
+    // footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
